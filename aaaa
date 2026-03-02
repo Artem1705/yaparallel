@@ -1,0 +1,67 @@
+def f(x):
+    return x**2 + 2*x + 4
+
+
+def swann_method(x0, t):
+    print("Начальная точка x0 =", x0)
+    print("Шаг t =", t)
+
+    k = 0
+    f_minus = f(x0 - t)
+    f0 = f(x0)
+    f_plus = f(x0 + t)
+
+    print("f(x0 - t) =", f_minus)
+    print("f(x0) =", f0)
+    print("f(x0 + t) =", f_plus)
+
+    # Проверка условия окончания (шаг 3)
+    if f_minus >= f0 <= f_plus:
+        print("Интервал найден сразу")
+        return (x0 - t, x0 + t)
+
+    if f_minus <= f0 >= f_plus:
+        print("Функция не является унимодальной")
+        return None
+
+    # Шаг 4 — определяем направление
+    if f_minus >= f0 >= f_plus:
+        delta = t
+        a0 = x0
+        x1 = x0 + t
+    else:
+        delta = -t
+        b0 = x0
+        x1 = x0 - t
+
+    k = 1
+    x_prev = x1
+
+    while True:
+        x_next = x_prev + (2**k) * delta
+
+        print(f"Шаг {k}:")
+        print("x_next =", x_next)
+        print("f(x_next) =", f(x_next))
+
+        if f(x_next) < f(x_prev):
+            if delta > 0:
+                a0 = x_prev
+            else:
+                b0 = x_prev
+
+            x_prev = x_next
+            k += 1
+        else:
+            if delta > 0:
+                b0 = x_next
+            else:
+                a0 = x_next
+            break
+
+    return (a0, b0)
+
+
+# Пример запуска
+interval = swann_method(x0=0, t=1)
+print("Найденный интервал:", interval)
